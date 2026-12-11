@@ -9,3 +9,6 @@ updates:
     directory: "/docker-compose" # Location of package manifests
     schedule:
       interval: "daily"
+    allow:
+      - update-types:
+          - "version-update:semver-patch"
