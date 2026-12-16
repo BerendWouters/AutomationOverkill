@@ -91,7 +91,7 @@ services:
     restart: always
 
   glances:
-    image: nicolargo/glances:5.0.0
+    image: nicolargo/glances:5.0.0.1
     restart: always
     pid: host
     ports:
