@@ -61,7 +61,7 @@ services:
     restart: unless-stopped    
         
   node_red:
-    image: nodered/node-red:5.0.10-24
+    image: nodered/node-red:5.0.11-24
     ports:
     - 1880:1880
     volumes:
