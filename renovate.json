@@ -9,5 +9,11 @@
       "matchPackageNames": ["linuxserver/transmission", "linuxserver/heimdall", "jellyfin/jellyfin"],
       "versioning": "semver"
     }
-  ]
+  ],
+  "labels": [
+    "renovate"
+  ],
+  "configMigration": true,
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0
 }
