@@ -134,7 +134,7 @@ services:
         condition: service_started
 
   homeassistant:
-    image: homeassistant/home-assistant:2026.12.2
+    image: homeassistant/home-assistant:2026.12.3
     environment:
     - PUID=1000
     - PGID=1000
@@ -328,7 +328,7 @@ services:
       traefik.http.routers.jellyseerr_https.tls.certresolver: myresolver
     restart: unless-stopped
   audiobookshelf:
-    image: ghcr.io/advplyr/audiobookshelf:2.39.0
+    image: ghcr.io/advplyr/audiobookshelf:3.0.0
     volumes:
       - ${ABS_AUDIOBOOKS}:/audiobooks
       - ${ABS_PODCASTS}:/podcasts
