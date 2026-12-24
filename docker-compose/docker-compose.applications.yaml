@@ -66,7 +66,7 @@ services:
         condition: service_started
 
   grafana:
-    image: grafana/grafana-oss:13.0.2
+    image: grafana/grafana:13.0.2
     environment:
       - TZ=Europe/Brussels
     labels:
