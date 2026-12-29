@@ -16,4 +16,4 @@ Docker Compose stack for internal services that are mostly accessed directly on 
 - **matter-server** — Matter/Thread bridge with host networking and Bluetooth via D-Bus
 
 ## Usage
-Provide all `${...}` environment variables (folder paths, credentials, API keys) via a `.env` file, then run `docker compose -f docker-compose.internal.yaml up -d`.
+Provide all `${...}` environment variables (folder paths, credentials, API keys) via a `.env` file, then run `docker compose up -d`.

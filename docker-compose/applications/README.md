@@ -9,6 +9,8 @@ This directory contains the docker-compose configuration for all applications in
 
 ## Usage
 
+Provide all `${...}` environment variables (paths, secrets, `DNS_HOSTNAME`, `LETSENCRYPT_EMAIL`) via a `.env` file, then run `docker compose up -d`.
+
 To start all services:
 ```bash
 cd docker-compose/applications

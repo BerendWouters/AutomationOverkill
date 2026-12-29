@@ -22,10 +22,10 @@ As mentioned above, I prefer to run my applications in docker containers. I star
 At first the docker images had hardcoded tags assigned, including the random `:latest` tag, which could cause unexpected upgrades. 
 
 ## Docker compose files
-- [Applications](https://github.com/BerendWouters/AutomationOverkill/blob/main/docker-compose/applications/docker-compose.applications.yaml)
-- [Internal services](https://github.com/BerendWouters/AutomationOverkill/blob/main/docker-compose/internal/docker-compose.internal.yaml)
-- [Metrics and logging](https://github.com/BerendWouters/AutomationOverkill/blob/main/docker-compose/metrics/docker-compose.metrics.yaml)
-- [Portainer](https://github.com/BerendWouters/AutomationOverkill/blob/main/docker-compose/portainer/docker-compose.portainer.yaml)
+- [Applications](https://github.com/BerendWouters/AutomationOverkill/blob/main/docker-compose/applications/docker-compose.yaml)
+- [Internal services](https://github.com/BerendWouters/AutomationOverkill/blob/main/docker-compose/internal/docker-compose.yaml)
+- [Metrics and logging](https://github.com/BerendWouters/AutomationOverkill/blob/main/docker-compose/metrics/docker-compose.yaml)
+- [Portainer](https://github.com/BerendWouters/AutomationOverkill/blob/main/docker-compose/portainer/docker-compose.yaml)
 
 ## Misc
 - [copy.ps1](https://github.com/BerendWouters/AutomationOverkill/blob/main/CopySD/copy.ps1) is a simple powershell script that watches a folder and moves files to another directory. No longer in use
