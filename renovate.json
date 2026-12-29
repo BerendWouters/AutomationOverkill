@@ -13,6 +13,28 @@
   "labels": [
     "renovate"
   ],
+  "packageRules": [
+    {
+      "matchFileNames": ["docker-compose.applications.yaml"],
+      "dependencyDashboardApproval": true
+      "labels": ["applications"]
+    },
+    {
+      "matchFileNames": ["docker-compose.internal.yaml"],
+      "dependencyDashboardApproval": true
+      "labels": ["internal"]
+    },
+    {
+      "matchFileNames": ["docker-compose.metrics.yaml"],
+      "dependencyDashboardApproval": true
+      "labels": ["metrics"]
+    },
+    {
+      "matchFileNames": ["docker-compose.portainer.yaml"],
+      "dependencyDashboardApproval": true
+      "labels": ["portainer"]
+    }
+  ]
   "configMigration": true,
   "prHourlyLimit": 0,
   "prConcurrentLimit": 0
