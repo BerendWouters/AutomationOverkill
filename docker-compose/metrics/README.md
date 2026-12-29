@@ -12,4 +12,4 @@ Docker Compose stack for monitoring, metrics collection and uptime checks.
 - **glances** — system overview on port 61208
 
 ## Usage
-Provide all `${...}` environment variables (folder paths, ports and InfluxDB credentials/tokens) via a `.env` file, then run `docker compose -f docker-compose.metrics.yaml up -d`.
+Provide all `${...}` environment variables (folder paths, ports and InfluxDB credentials/tokens) via a `.env` file, then run `docker compose up -d`.
