@@ -3,9 +3,9 @@ services:
     image: linuxserver/sonarr:4.0.20
     container_name: sonarr
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Brussels
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
     volumes:
       - ${SONARR_FOLDER_CONFIG}:/config
       - ${SONARR_FOLDER_TVSHOWS}:/tv #optional
@@ -29,9 +29,9 @@ services:
     image: linuxserver/prowlarr:3.2.1
     container_name: prowlarr
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Brussels
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
     volumes:
       - ${PROWLARR_FOLDER_CONFIG}:/config
     ports:
@@ -40,14 +40,14 @@ services:
   bazarr:
     image: ghcr.io/linuxserver/bazarr:1.6.3
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Brussels
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
     volumes:
       - ${BAZARR_FOLDER_CONFIG}:/config:rw
       - ${BAZARR_FOLDER_MOVIES}:/movies:rw
       - ${BAZARR_FOLDER_TVSHOWS}:/tv:rw
-      - ${BAZARR_FOLDER_MOVIES_DOWNLOADS}:/downloads/movies      - 
+      - ${BAZARR_FOLDER_MOVIES_DOWNLOADS}:/downloads/movies
       - ${BAZARR_FOLDER_TVSHOWS_DOWNLOADS}:/downloads/series
     labels:
       traefik.enable: "true"
@@ -68,7 +68,7 @@ services:
   grafana:
     image: grafana/grafana:13.4.1
     environment:
-      - TZ=Europe/Brussels
+      - TZ=${TZ}
     labels:
       traefik.enable: "true"
       traefik.http.services.grafana.loadbalancer.server.port: 3000
@@ -111,9 +111,9 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
   heimdall:
     environment:
-    - PUID=1000
-    - PGID=1000
-    - TZ=Europe/Brussels
+    - PUID=${PUID}
+    - PGID=${PGID}
+    - TZ=${TZ}
     image: linuxserver/heimdall:2021.11.28
     labels:
       traefik.enable: "true"
@@ -136,9 +136,9 @@ services:
   homeassistant:
     image: homeassistant/home-assistant:2026.12.4
     environment:
-    - PUID=1000
-    - PGID=1000
-    - TZ=Europe/Brussels
+    - PUID=${PUID}
+    - PGID=${PGID}
+    - TZ=${TZ}
     labels:
       traefik.enable: "true"
       traefik.http.services.homeassistant.loadbalancer.server.port: 8123
@@ -170,9 +170,9 @@ services:
       reverse-proxy:
         condition: service_started
     environment:
-      PGID: '1000'
-      PUID: '1000'
-      TZ: Europe/Brussels
+      PGID: '${PGID}'
+      PUID: '${PUID}'
+      TZ: ${TZ}
     image: linuxserver/radarr:7.1.2
     labels:
       traefik.enable: "true"
