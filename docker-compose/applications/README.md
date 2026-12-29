@@ -18,4 +18,4 @@ Docker Compose stack for the main self-hosted applications. Most services are ex
 - **tribu-backend**, **tribu-frontend**, **tribu-postgres**, **tribu-valkey** — CalDAV/CardDAV groupware with PostgreSQL and Valkey
 
 ## Usage
-Provide all `${...}` environment variables (paths, secrets, `DNS_HOSTNAME`, `LETSENCRYPT_EMAIL`) via a `.env` file, then run `docker compose up -d`.
+Provide all `${...}` environment variables (paths, secrets, `DNS_HOSTNAME`, `LETSENCRYPT_EMAIL`) via a `stack.env` file, then run `docker compose up -d`.
