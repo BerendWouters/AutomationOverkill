@@ -8,8 +8,7 @@ This directory contains the docker-compose configuration for all applications in
 - `.env` - Environment variables used by the services
 
 ## Usage
-
-Provide all `${...}` environment variables (paths, secrets, `DNS_HOSTNAME`, `LETSENCRYPT_EMAIL`) via a `.env` file, then run `docker compose up -d`.
+Provide all `${...}` environment variables (paths, secrets, `DNS_HOSTNAME`, `LETSENCRYPT_EMAIL`) via a `stack.env` file, then run `docker compose up -d`.
 
 To start all services:
 ```bash
