@@ -6,7 +6,11 @@
 version: 2
 updates:
   - package-ecosystem: "docker-compose" # See documentation for possible values
-    directory: "/docker-compose" # Location of package manifests
+    directories:
+      - "/docker-compose/applications"
+      - "/docker-compose/internal"
+      - "/docker-compose/metrics"
+      - "/docker-compose/portainer"
     schedule:
       interval: "daily"
     allow:
