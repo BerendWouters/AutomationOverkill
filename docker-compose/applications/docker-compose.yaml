@@ -2,6 +2,8 @@ services:
   sonarr:
     image: linuxserver/sonarr:4.0.20
     container_name: sonarr
+    env_file:
+      - stack.env
     environment:
       - PUID=${PUID}
       - PGID=${PGID}
@@ -28,6 +30,8 @@ services:
   prowlarr:
     image: linuxserver/prowlarr:3.2.1
     container_name: prowlarr
+    env_file:
+      - stack.env
     environment:
       - PUID=${PUID}
       - PGID=${PGID}
@@ -39,6 +43,8 @@ services:
     restart: unless-stopped
   bazarr:
     image: ghcr.io/linuxserver/bazarr:1.6.3
+    env_file:
+      - stack.env
     environment:
       - PUID=${PUID}
       - PGID=${PGID}
@@ -67,6 +73,8 @@ services:
 
   grafana:
     image: grafana/grafana:13.4.1
+    env_file:
+      - stack.env
     environment:
       - TZ=${TZ}
     labels:
@@ -90,6 +98,8 @@ services:
   homarr:
     container_name: homarr
     image: ghcr.io/homarr-labs/homarr:v2.17.1
+    env_file:
+      - stack.env
     restart: unless-stopped
     environment:
       - SECRET_ENCRYPTION_KEY=f8f33adc5abb49526a50aa87766b0ad25d2635174ce26052465dbbbe1a5aec9b
@@ -110,6 +120,8 @@ services:
       - ${HOMARR_FOLDER_CONFIG}/appdata:/appdata
       - /var/run/docker.sock:/var/run/docker.sock
   heimdall:
+    env_file:
+      - stack.env
     environment:
     - PUID=${PUID}
     - PGID=${PGID}
@@ -135,6 +147,8 @@ services:
 
   homeassistant:
     image: homeassistant/home-assistant:2026.12.4
+    env_file:
+      - stack.env
     environment:
     - PUID=${PUID}
     - PGID=${PGID}
@@ -166,6 +180,8 @@ services:
         condition: service_started
   
   radarr:
+    env_file:
+      - stack.env
     depends_on:
       reverse-proxy:
         condition: service_started
@@ -258,6 +274,8 @@ services:
       traefik.http.routers.jellyfin_https.entrypoints: websecure
       traefik.http.routers.jellyfin_https.rule: Host(`jellyfin.${DNS_HOSTNAME}`)
       traefik.http.routers.jellyfin_https.tls.certresolver: myresolver
+    env_file:
+      - stack.env
     depends_on:
       reverse-proxy:
         condition: service_started
@@ -287,6 +305,8 @@ services:
     image: corentinth/it-tools:2024.5.13-a0bc346
     container_name: it-tools
     restart: "unless-stopped"
+    env_file:
+      - stack.env
     labels:
       traefik.enable: "true"
       traefik.http.services.it_tools.loadbalancer.server.port: 80
@@ -305,6 +325,8 @@ services:
     image: ghcr.io/seerr-team/seerr:v3.5.2
     container_name: jellyseerr
     init: true
+    env_file:
+      - stack.env
     environment:
       - LOG_LEVEL=debug
       - TZ=Europe/Brussels
@@ -329,6 +351,8 @@ services:
     restart: unless-stopped
   audiobookshelf:
     image: ghcr.io/advplyr/audiobookshelf:3.0.1
+    env_file:
+      - stack.env
     volumes:
       - ${ABS_AUDIOBOOKS}:/audiobooks
       - ${ABS_PODCASTS}:/podcasts
@@ -355,6 +379,8 @@ services:
   babybuddy:
     image: linuxserver/babybuddy:2.11.0
     container_name: babybuddy
+    env_file:
+      - stack.env
     environment:
       - TZ=Europe/Brussels
       - CSRF_TRUSTED_ORIGINS=http://10.0.0.100:9800,https://babybuddy.${DNS_HOSTNAME}
@@ -378,6 +404,8 @@ services:
   wanderer-search:
     container_name: wanderer-search
     image: getmeili/meilisearch:v1.36.0
+    env_file:
+      - stack.env
     environment:
       MEILI_URL: http://wanderer-search:7700
       MEILI_MASTER_KEY: ${WANDERER_MEILI_MASTER_KEY}
@@ -399,6 +427,8 @@ services:
     depends_on:
       wanderer-search:
         condition: service_healthy
+    env_file:
+      - stack.env
     environment:
       TZ: Europe/Brussels
       MEILI_URL: http://wanderer-search:7700
@@ -419,6 +449,8 @@ services:
         condition: service_healthy
       wanderer-db:
         condition: service_started
+    env_file:
+      - stack.env
     environment:
       MEILI_URL: http://wanderer-search:7700
       MEILI_MASTER_KEY: ${WANDERER_MEILI_MASTER_KEY}
@@ -492,9 +524,13 @@ services:
     restart: always
     healthcheck:
       disable: false
+    env_file:
+      - stack.env
   immich-redis:
     container_name: immich_redis
     image: docker.io/valkey/valkey:9@sha256:c123e3715db63d06d4ad6964884037aa0d5d4d703939b9929954112889708e1d
+    env_file:
+      - stack.env
     healthcheck:
       test: redis-cli ping || exit 1
     restart: always
@@ -502,6 +538,8 @@ services:
   immich-database:
     container_name: immich_postgres
     image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-pgvector0.8.7
+    env_file:
+      - stack.env
     environment:
       POSTGRES_PASSWORD: ${IMMICH_DB_PASSWORD}
       POSTGRES_USER: ${IMMICH_DB_USERNAME}
@@ -519,6 +557,8 @@ services:
     image: ghcr.io/seanmorley15/adventurelog-frontend:v0.14.0
     container_name: adventurelog-frontend
     restart: unless-stopped
+    env_file:
+      - stack.env
     environment:
       PUBLIC_SERVER_URL: "http://adventurelog-backend:8000"
       BODY_SIZE_LIMIT: "100000"
@@ -542,6 +582,8 @@ services:
     image: postgis/postgis:16-3.5
     container_name: adventurelog-db
     restart: unless-stopped
+    env_file:
+      - stack.env
     environment:
       POSTGRES_DB: database
       POSTGRES_USER: adventure
@@ -553,6 +595,8 @@ services:
     image: ghcr.io/seanmorley15/adventurelog-backend:v0.14.0
     container_name: adventurelog-backend
     restart: unless-stopped
+    env_file:
+      - stack.env
     environment:
       PGHOST: "adventurelog_db"
       PGDATABASE: "database"
@@ -589,6 +633,8 @@ services:
     image: postgres:16-alpine
     container_name: tribu-postgres
     restart: unless-stopped
+    env_file:
+      - stack.env
     environment:
       POSTGRES_DB: tribu
       POSTGRES_USER: tribu
@@ -600,11 +646,15 @@ services:
     image: valkey/valkey:8-alpine
     container_name: tribu-valkey
     restart: unless-stopped
+    env_file:
+      - stack.env
 
   tribu-backend:
     image: ghcr.io/itsdnns/tribu-backend:latest
     container_name: tribu-backend
     restart: unless-stopped
+    env_file:
+      - stack.env
     environment:
       DATABASE_URL: postgresql://tribu:${TRIBU_POSTGRES_PASSWORD}@tribu-postgres:5432/tribu
       REDIS_URL: redis://tribu-valkey:6379/0
@@ -657,6 +707,8 @@ services:
     image: ghcr.io/itsdnns/tribu-frontend:latest
     container_name: tribu-frontend
     restart: unless-stopped
+    env_file:
+      - stack.env
     environment:
       BACKEND_URL: https://tribu.${DNS_HOSTNAME}
     depends_on: [tribu-backend]
