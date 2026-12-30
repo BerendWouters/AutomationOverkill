@@ -37,7 +37,7 @@ services:
     - ${ADGUARD_FOLDER_CONFIG}:/opt/adguardhome/conf
     - ${ADGUARD_FOLDER_WORK}:/opt/adguardhome/work
     restart: unless-stopped    
-        
+    
   mosquitto:
     image: eclipse-mosquitto:2.0.23
     env_file:
@@ -51,7 +51,7 @@ services:
     - ${MOSQUITTO_FOLDER_DATA}:/mosquitto/data
     - ${MOSQUITTO_FOLDER_LOG}:/mosquitto/log
     restart: unless-stopped    
-        
+    
   esphome:
     image: esphome/esphome:2026.12.3
     env_file:
@@ -64,7 +64,7 @@ services:
     - ${ESPHOME_FOLDER_CONFIG}:/config
     - ${ESPHOME_FOLDER_LOCALTIME}:/etc/localtime
     restart: unless-stopped    
-        
+    
   node_red:
     image: nodered/node-red:5.0.12-24
     env_file:
@@ -199,6 +199,47 @@ services:
       - /run/dbus:/run/dbus:ro
     # If you adjust command line, make sure to pass the default CMD arguments too:
     #command: --storage-path /data --paa-root-cert-dir /data/credentials --bluetooth-adapter 0
+
+  faster-whisper:
+    image: lscr.io/linuxserver/faster-whisper:3.13.0
+    container_name: faster-whisper
+    env_file:
+      - stack.env
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - LOCAL_ONLY=true
+      - WHISPER_BEAM=1 
+      - WHISPER_LANG=nl
+      - WHISPER_MODEL=auto
+    volumes:
+      - ${FASTERWHISPER_FOLDER_DATA}:/config
+    ports:
+      - 10300:10300
+    restart: unless-stopped
+
+  piper:
+    image: lscr.io/linuxserver/piper:2.5.7
+    container_name: piper
+    env_file:
+      - stack.env
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Brussels
+      - PIPER_VOICE=en_US-lessac-medium
+      - LOCAL_ONLY=true
+      - PIPER_LENGTH=1.0 #optional
+      - PIPER_NOISE=0.667 #optional
+      - PIPER_NOISEW=0.333 #optional
+      - PIPER_SPEAKER=0 #optional
+      - NO_STREAMING= #optional
+    volumes:
+      - ${PIPER_FOLDER_DATA}:/config
+    ports:
+      - 10200:10200
+    restart: unless-stopped
+
 networks:
   host: {}
-
