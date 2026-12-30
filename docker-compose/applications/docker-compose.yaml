@@ -403,7 +403,7 @@ services:
 
   wanderer-search:
     container_name: wanderer-search
-    image: getmeili/meilisearch:v1.36.0
+    image: getmeili/meilisearch:v1.60.2
     env_file:
       - stack.env
     environment:
