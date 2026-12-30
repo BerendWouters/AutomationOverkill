@@ -1,3 +1,5 @@
+version: '3.0'
+
 services:
   node-exporter:
     image: prom/node-exporter:v1.13.1
@@ -16,10 +18,8 @@ services:
       - 9100
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:v0.55.1
-    environment:
-    - PUID=1000
-    - PGID=1000
-    - TZ=Europe/Brussels
+    env_file:
+      - stack.env
     ports:
     - published: ${CADVISOR_PORT}
       target: 8080
@@ -37,11 +37,8 @@ services:
 
   telegraf:
     image: telegraf:1.41.0
-    environment:
-    - PUID=1000
-    - PGID=1000
-    - TZ=Europe/Brussels
-    - INFLUX_TOKEN=${INFLUX_TELEGRAF_TOKEN}
+    env_file:
+      - stack.env
     volumes:
     - ${TELEGRAF_FOLDER_ETC}:/etc/telegraf/:ro   
     - /var/run/docker.sock:/var/run/docker.sock   
@@ -49,15 +46,8 @@ services:
     
   influxdb:
     image: influxdb:2.10
-    environment:
-    - PUID=1000
-    - PGID=1000
-    - TZ=Europe/Brussels
-    - DOCKER_INFLUXDB_INIT_MODE=setup
-    - DOCKER_INFLUXDB_INIT_USERNAME=${INFLUXDB_USERNAME}
-    - DOCKER_INFLUXDB_INIT_PASSWORD=${INFLUXDB_PASSWORD}
-    - DOCKER_INFLUXDB_INIT_ORG=${INFLUXDB_ORG}
-    - DOCKER_INFLUXDB_INIT_BUCKET=${INFLUXDB_BUCKET}
+    env_file:
+      - stack.env
     ports:
     - published: ${INFLUXDB_PORT}
       target: 8086
@@ -66,11 +56,11 @@ services:
     - ${INFLUXDB_FOLDER_DATA}:/var/lib/influxdb:rw    
     - ${INFLUXDB2_FOLDER_DATA}:/var/lib/influxdb2:rw
     - ${INFLUXDB2_FOLDER_ETC}:/etc/influxdb2
-  
+   
   prometheus:
     image: prom/prometheus:v3.17.0
-    environment:
-    - TZ=Europe/Brussels
+    env_file:
+      - stack.env
     ports:
     - published: ${PROMETHEUS_PORT}
       target: 9090
@@ -79,10 +69,12 @@ services:
     volumes:
     - ${PROMETHEUS_FOLDER_DATA}:/prometheus
     - ${PROMETHEUS_FOLDER_CONFIG}:/etc/prometheus/prometheus.yml
- 
+  
   uptime-kuma:
     image: louislam/uptime-kuma:2
     container_name: uptime-kuma
+    env_file:
+      - stack.env
     volumes:
       - ${UPTIME_KUMA_APPDATA}:/app/data
       - /var/run/docker.sock:/var/run/docker.sock
@@ -92,6 +84,8 @@ services:
 
   glances:
     image: nicolargo/glances:5.0.1
+    env_file:
+      - stack.env
     restart: always
     pid: host
     ports:

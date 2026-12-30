@@ -4,10 +4,9 @@ services:
 
   transmission:
     image: linuxserver/transmission:4.1.5
+    env_file:
+      - stack.env
     environment:    
-    - TZ=Europe/Brussels
-    - PGID=1000
-    - PUID=1000
     - USERNAME=${TRANSMISSION_USERNAME}
     - PASSWORD=${TRANSMISSION_PASSWORD}
     - HOME=/root
@@ -24,6 +23,8 @@ services:
     - ${TRANSMISSION_FOLDER_DATA}:/data  
   adguard:
     image: adguard/adguardhome:v1.0.3
+    env_file:
+      - stack.env
     ports:
     - 3030:3000
     - 53:53/tcp
@@ -39,6 +40,8 @@ services:
         
   mosquitto:
     image: eclipse-mosquitto:2.0.23
+    env_file:
+      - stack.env
     ports:
     - 8883:1883
     - 1883:1883
@@ -51,6 +54,8 @@ services:
         
   esphome:
     image: esphome/esphome:2026.12.3
+    env_file:
+      - stack.env
     ports:
     - ${ESPHOME_PORT}:6052
     environment:
@@ -62,6 +67,8 @@ services:
         
   node_red:
     image: nodered/node-red:5.0.12-24
+    env_file:
+      - stack.env
     ports:
     - 1880:1880
     volumes:
@@ -70,6 +77,8 @@ services:
   unpackerr:
     image: golift/unpackerr:1.1
     container_name: unpackerr
+    env_file:
+      - stack.env
     volumes:
       # You need at least this one volume mapped so Unpackerr can find your files to extract.
       # Make sure this matches your Starr apps; the folder mount (/downloads or /data) should be identical.
@@ -82,7 +91,6 @@ services:
     # Remove apps and feature configs you do not use or need. 
     # ie. Remove all lines that begin with UN_CMDHOOK, UN_WEBHOOK, UN_FOLDER, UN_WEBSERVER, and other apps you do not use.
     environment:
-      - TZ=${TZ}
       # General config
       - UN_DEBUG=false
       - UN_LOG_FILE_MB=10
@@ -103,17 +111,23 @@ services:
       - UN_SONARR_0_DELETE_DELAY=5m
   music_assistant:
     image: ghcr.io/music-assistant/server:2.11.3
+    env_file:
+      - stack.env
     volumes:
       - ${MUSICASSISTANT_SERVER}:/data
     network_mode: host
 
   odin:
     image: ghcr.io/berendwouters/odin:master
+    env_file:
+      - stack.env
     ports:
       - 8884:80
     restart: unless-stopped    
   frigg-api:
     image: ghcr.io/berendwouters/frigg.api:master
+    env_file:
+      - stack.env
     ports:
       - 5001:80
     volumes:
@@ -126,6 +140,8 @@ services:
     restart: unless-stopped    
   frigg-processor:
     image: ghcr.io/berendwouters/frigg.processor:master
+    env_file:
+      - stack.env
     volumes:
       - ${FRIGG_FILES}:/files
     environment:
@@ -136,6 +152,8 @@ services:
     restart: unless-stopped    
   mongo:
     image: mongo
+    env_file:
+      - stack.env
     restart: always
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
@@ -145,6 +163,8 @@ services:
 
   mongo-express:
     image: mongo-express
+    env_file:
+      - stack.env
     restart: always
     ports:
       - 8081:8081
@@ -155,6 +175,8 @@ services:
       
   meshtastic_web:
     image: ghcr.io/meshtastic/web
+    env_file:
+      - stack.env
     ports:
     - 9980:8080
     restart: unless-stopped    
@@ -162,6 +184,8 @@ services:
   matter-server:
     image: ghcr.io/matter-js/python-matter-server:8.1.2
     container_name: matter-server
+    env_file:
+      - stack.env
     restart: unless-stopped
     # Required for mDNS to work correctly
     network_mode: host
